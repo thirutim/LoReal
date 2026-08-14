@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thirumal · Creative CV · L'Oréal Internships</title>
+<script>document.documentElement.className+=' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#140F0E;
+    --ink-2:#1D1614;
+    --plum:#3A1F3D;
+    --rose:#D98A97;
+    --rose-soft:#E9AEB6;
+    --gold:#C9A24B;
+    --gold-soft:#E6C878;
+    --cream:#F7F1EC;
+    --cream-dim:#C9BEB6;
+    --line:rgba(230,200,120,0.22);
+
+    --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --maxw:1120px;
+    --pad:clamp(1.25rem, 5vw, 4rem);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--body);
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  ::selection{background:var(--gold);color:var(--ink)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+  .eyebrow{
+    font-family:var(--body);
+    font-weight:500;
+    font-size:.72rem;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    display:inline-block;
+  }
+
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:.01em}
+
+  .gold-text{
+    background:linear-gradient(105deg,var(--gold-soft),var(--rose-soft) 55%,var(--gold-soft));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;align-items:center;
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(120% 90% at 78% 8%, rgba(233,174,182,.20), transparent 42%),
+      radial-gradient(130% 100% at 88% 30%, rgba(230,200,120,.22), transparent 46%),
+      radial-gradient(140% 120% at 12% 100%, rgba(58,31,61,.85), transparent 55%),
+      linear-gradient(160deg, #0F0B0A 0%, #170F13 45%, #241320 100%);
+    animation:dawn 14s ease-in-out infinite alternate;
+  }
+  @keyframes dawn{
+    0%{filter:brightness(.92) saturate(1)}
+    100%{filter:brightness(1.08) saturate(1.12)}
+  }
+  .hero-horizon{
+    position:absolute;left:0;right:0;bottom:16%;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--rose) 70%,transparent);
+    opacity:.5;
+  }
+  .hero .wrap{position:relative;z-index:2;width:100%}
+  .hero .eyebrow{margin-bottom:1.6rem;opacity:0;animation:rise .9s .1s forwards}
+  .hero h1{
+    font-size:clamp(3.6rem,13vw,9rem);
+    font-weight:300;
+    letter-spacing:.005em;
+    opacity:0;animation:rise 1s .25s forwards;
+  }
+  .hero h1 em{font-style:italic;color:var(--rose-soft)}
+  .hero .role{
+    margin-top:1.1rem;
+    font-family:var(--display);
+    font-style:italic;
+    font-size:clamp(1.25rem,3.4vw,1.9rem);
+    color:var(--cream-dim);
+    opacity:0;animation:rise 1s .45s forwards;
+  }
+  .hero .thesis{
+    margin-top:2.4rem;max-width:46ch;
+    font-size:clamp(1rem,2.4vw,1.18rem);
+    color:var(--cream);opacity:.85;
+    opacity:0;animation:rise 1s .65s forwards;
+  }
+  .scroll-cue{
+    position:absolute;bottom:2rem;left:var(--pad);z-index:2;
+    font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--cream-dim);
+    display:flex;align-items:center;gap:.6rem;opacity:0;animation:rise 1s 1s forwards;
+  }
+  .scroll-cue span{width:38px;height:1px;background:var(--gold);display:inline-block;animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scaleX(.4);opacity:.5;transform-origin:left}50%{transform:scaleX(1);opacity:1;transform-origin:left}}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{position:relative;padding:clamp(4.5rem,11vw,9rem) 0}
+  .sec-head{margin-bottom:clamp(2rem,5vw,3.4rem);max-width:60ch}
+  .sec-head .eyebrow{margin-bottom:1rem}
+  .sec-head h2{font-size:clamp(2.1rem,6vw,3.6rem);font-weight:300}
+  .lede{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--cream);opacity:.9;font-weight:300;max-width:56ch}
+
+  .divider{height:1px;max-width:var(--maxw);margin:0 auto;
+    background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent)}
+
+  /* reveal on scroll (progressive enhancement: only hides when JS is active) */
+  .reveal{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal{opacity:0;transform:translateY(26px)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:clamp(1.6rem,4vw,3rem)}
+  @media(min-width:820px){.about-grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+  .about p{font-size:clamp(1.05rem,2.5vw,1.28rem);font-weight:300;margin-bottom:1.2rem;max-width:52ch}
+  .about p:last-child{margin-bottom:0}
+  .about p .lift{color:var(--gold-soft)}
+  .place-card{
+    border:1px solid var(--line);border-radius:14px;padding:1.8rem;
+    background:linear-gradient(160deg,rgba(230,200,120,.05),rgba(217,138,151,.04));
+  }
+  .place-card .row{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid rgba(230,200,120,.12)}
+  .place-card .row:last-child{border-bottom:0}
+  .place-card .k{color:var(--cream-dim);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+  .place-card .v{font-family:var(--display);font-size:1.25rem;text-align:right}
+
+  /* ---------- PASSIONS ---------- */
+  .passions{background:linear-gradient(180deg,var(--ink),#191012 60%,var(--ink))}
+  .p-grid{display:grid;grid-template-columns:1fr;gap:clamp(1.2rem,3vw,2rem)}
+  @media(min-width:760px){.p-grid{grid-template-columns:1fr 1fr}}
+  .p-card{
+    position:relative;border:1px solid var(--line);border-radius:16px;
+    padding:clamp(1.8rem,4vw,2.6rem);
+    background:linear-gradient(165deg,rgba(29,22,20,.9),rgba(20,15,14,.9));
+    transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .5s;
+    overflow:hidden;
+  }
+  .p-card::before{
+    content:"";position:absolute;top:-40%;right:-30%;width:70%;height:80%;
+    background:radial-gradient(circle,rgba(230,200,120,.14),transparent 70%);
+    opacity:0;transition:opacity .6s;
+  }
+  .p-card:hover{transform:translateY(-6px);border-color:rgba(230,200,120,.45)}
+  .p-card:hover::before{opacity:1}
+  .p-card .num{font-family:var(--display);font-style:italic;font-size:1.1rem;color:var(--gold-soft)}
+  .p-card h3{font-size:clamp(1.6rem,4vw,2.2rem);margin:.6rem 0 1rem;font-weight:300}
+  .p-card p{font-weight:300;color:var(--cream);opacity:.88}
+  .p-card .poetic{font-family:var(--display);font-style:italic;font-size:1.18rem;color:var(--rose-soft);line-height:1.5}
+
+  /* ---------- BEAUTY (centerpiece) ---------- */
+  .beauty{position:relative;text-align:center;overflow:hidden}
+  .beauty-glow{
+    position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(60% 50% at 50% 30%, rgba(233,174,182,.16), transparent 60%),
+      radial-gradient(70% 60% at 50% 70%, rgba(230,200,120,.14), transparent 62%);
+    pointer-events:none;
+  }
+  .beauty .wrap{position:relative;z-index:1}
+  .beauty .eyebrow{margin-bottom:2rem}
+  .beauty blockquote{
+    font-family:var(--display);font-weight:300;
+    font-size:clamp(2rem,6.2vw,4.2rem);line-height:1.12;letter-spacing:.005em;
+    max-width:16ch;margin:0 auto;
+  }
+  .beauty blockquote .accent{font-style:italic}
+  .beauty .under{
+    margin:2.6rem auto 0;max-width:50ch;
+    font-size:clamp(1rem,2.4vw,1.2rem);font-weight:300;color:var(--cream);opacity:.88;
+  }
+  .beauty .mark{font-family:var(--display);font-size:5rem;line-height:0;color:var(--gold);opacity:.35;display:block;height:2.4rem}
+
+  /* ---------- BRAND ---------- */
+  .brand{background:linear-gradient(200deg,#241320,#170F13 70%)}
+  .brand-grid{display:grid;grid-template-columns:1fr;gap:clamp(1.8rem,5vw,3.4rem);align-items:center}
+  @media(min-width:860px){.brand-grid{grid-template-columns:.8fr 1.2fr}}
+  .brand-mark{
+    border:1px solid var(--line);border-radius:18px;padding:clamp(2rem,5vw,3rem);text-align:center;
+    background:linear-gradient(160deg,rgba(230,200,120,.07),rgba(217,138,151,.05));
+  }
+  .brand-mark .name{font-family:var(--display);font-size:clamp(2rem,5vw,2.8rem);letter-spacing:.02em;line-height:1.05}
+  .brand-mark .dots{display:flex;gap:.5rem;justify-content:center;margin-top:1.1rem}
+  .brand-mark .dots i{width:9px;height:9px;border-radius:50%;background:var(--gold-soft);opacity:.5}
+  .brand-mark .dots i:last-child{opacity:1}
+  .brand-mark .tag{margin-top:1.4rem;font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--rose-soft)}
+  .brand-copy p{font-size:clamp(1.05rem,2.5vw,1.28rem);font-weight:300;margin-bottom:1.15rem;max-width:54ch}
+  .brand-copy p:last-child{margin-bottom:0}
+  .brand-copy .hl{color:var(--gold-soft)}
+
+  /* ---------- STRENGTHS / WEAKNESSES ---------- */
+  .sw-grid{display:grid;grid-template-columns:1fr;gap:clamp(1.4rem,4vw,2.4rem)}
+  @media(min-width:820px){.sw-grid{grid-template-columns:1fr 1fr}}
+  .sw-col h3{font-size:clamp(1.4rem,3.6vw,1.9rem);font-weight:400;margin-bottom:1.4rem;display:flex;align-items:baseline;gap:.7rem}
+  .sw-col h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+  .sw-col.weak h3 .dot{background:var(--rose)}
+  .sw-item{border-top:1px solid var(--line);padding:1.15rem 0}
+  .sw-item:last-child{border-bottom:1px solid var(--line)}
+  .sw-item .t{font-family:var(--display);font-size:1.3rem;color:var(--cream);display:block;margin-bottom:.3rem}
+  .sw-item p{font-weight:300;color:var(--cream);opacity:.82;font-size:.98rem;max-width:46ch}
+
+  /* ---------- FUN FACT / CLOSE ---------- */
+  .close{position:relative;text-align:center;overflow:hidden;background:linear-gradient(180deg,var(--ink),#1c1114)}
+  .close .funfact{
+    display:inline-flex;align-items:center;gap:.7rem;border:1px solid var(--line);border-radius:100px;
+    padding:.55rem 1.3rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:2.4rem;
+  }
+  .close h2{font-size:clamp(2rem,6vw,3.6rem);font-weight:300;max-width:20ch;margin:0 auto}
+  .close h2 em{font-style:italic;color:var(--rose-soft)}
+  .close .sign{margin-top:2.6rem;font-family:var(--display);font-style:italic;font-size:1.6rem;color:var(--cream)}
+
+  footer{border-top:1px solid var(--line);padding:2.4rem 0;text-align:center}
+  footer .p{font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--cream-dim)}
+  footer .c{margin-top:.6rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,190,182,.55)}
+
+  /* film grain for depth */
+  .grain{
+    position:fixed;inset:-50%;z-index:9999;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:soft-light;
+  }
+  /* light-sweep across the beauty accent word */
+  .beauty blockquote .accent{
+    position:relative;
+    background:linear-gradient(100deg,var(--rose-soft) 0%,var(--gold-soft) 40%,#FFF4E0 50%,var(--gold-soft) 60%,var(--rose-soft) 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:sweep 7s ease-in-out 1.5s infinite;
+  }
+  @keyframes sweep{0%,100%{background-position:180% 0}45%,55%{background-position:-40% 0}}
+  /* refined signature */
+  .close .sign{position:relative;display:inline-block}
+  .close .sign::before{
+    content:"";display:block;width:46px;height:1px;margin:0 auto 1.1rem;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .hero .eyebrow,.hero h1,.hero .role,.hero .thesis,.scroll-cue{opacity:1}
+  }
+  :focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-horizon" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">Creative CV · L'Oréal Internships</span>
+      <h1>Thiru<em>mal</em></h1>
+      <p class="role">First-year MBA, Operations &amp; Supply Chain Management · IIM Mumbai</p>
+      <p class="thesis">Someone who finds order in complexity and stillness at sunrise, and believes, quietly and firmly, that beauty belongs to everyone.</p>
+    </div>
+    <div class="scroll-cue"><span></span>Scroll to meet me</div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">About You</span>
+        <h2>Beyond the résumé.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>I'm Thirumal, from <span class="lift">Vellore</span>, now a first-year MBA candidate in Operations &amp; Supply Chain Management at <span class="lift">IIM Mumbai</span>.</p>
+          <p>My mind is built for systems: I like taking something tangled and finding the line that runs cleanly through it. But I'm just as drawn to the parts of life that resist optimisation: a sunrise, a game that comes down to the last possession, rain you choose to run through instead of shelter from.</p>
+          <p>What you won't find on a résumé is the temperament underneath it all: steady, curious, and genuinely interested in people, in how they move, what makes them feel seen, what makes them feel worth it.</p>
+        </div>
+        <aside class="place-card reveal" aria-label="At a glance">
+          <div class="row"><span class="k">From</span><span class="v">Vellore</span></div>
+          <div class="row"><span class="k">Studying</span><span class="v">MBA · OSCM</span></div>
+          <div class="row"><span class="k">At</span><span class="v">IIM Mumbai</span></div>
+          <div class="row"><span class="k">Year</span><span class="v">First</span></div>
+          <div class="row"><span class="k">Off the clock</span><span class="v">On a court<br>or a hilltop</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PASSIONS -->
+  <section class="passions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Your Passions</span>
+        <h2>What moves me when nothing's being graded.</h2>
+        <p class="lede">Two things pull me out of my own head, one loud and one silent. I need both.</p>
+      </div>
+      <div class="p-grid">
+        <article class="p-card reveal">
+          <span class="num">i.</span>
+          <h3>Basketball</h3>
+          <p>The game taught me the thing school couldn't: how to read five people at once, stay calm when the score is against you, and lift a team by how you carry yourself. On the court I'm most myself: competitive, coordinated, and completely present.</p>
+        </article>
+        <article class="p-card reveal">
+          <span class="num">ii.</span>
+          <h3>Dawn on the hill</h3>
+          <p class="poetic">Most mornings I climb a small hill to watch the sun come up. I feel the breeze, notice the water droplets sitting in the grass, and watch the birds lift off to find their food.</p>
+          <p style="margin-top:1rem">It's my reset. A few quiet minutes that keep me grounded before everything else begins.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAUTY -->
+  <section class="beauty">
+    <div class="beauty-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">What Beauty Means to You</span>
+      <span class="mark">&ldquo;</span>
+      <blockquote>Beauty is a person <span class="accent">expressing who they are.</span></blockquote>
+      <p class="under">It isn't measured on a weight scale, a height chart, or a shade of skin. It's someone being fully, unapologetically themselves, and by that measure, everyone is beautiful in one way or another.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BRAND -->
+  <section class="brand">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">One L'Oréal Brand You Relate To Most</span>
+        <h2>L'Oréal Paris.</h2>
+      </div>
+      <div class="brand-grid">
+        <div class="brand-mark reveal">
+          <div class="name">L'ORÉAL<br>PARIS</div>
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="tag">&ldquo;Because You're Worth It&rdquo;</div>
+        </div>
+        <div class="brand-copy reveal">
+          <p>Of every brand under the group, this is the one whose belief is already mine. <span class="hl">&ldquo;Because You're Worth It&rdquo;</span> isn't a tagline to me. It's the same idea I hold about beauty: that worth isn't earned by fitting a scale, it's simply owned.</p>
+          <p>L'Oréal Paris took beauty that once felt exclusive and put it within reach of everyone: accessible, science-backed, made for the many, not the few. As someone drawn to operations, I find that quietly thrilling: making something excellent and making it reach people at scale is the same problem I want to spend my career on.</p>
+          <p>It relates to me because it does, at a global scale, what I believe at a personal one. It tells people they are already worth it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRENGTHS / WEAKNESSES -->
+  <section class="sw">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Your Strengths &amp; Weaknesses</span>
+        <h2>Honest, both ways.</h2>
+      </div>
+      <div class="sw-grid">
+        <div class="sw-col reveal">
+          <h3><span class="dot"></span>Strengths</h3>
+          <div class="sw-item"><span class="t">Leads by steadiness</span><p>Years of captaining a team taught me to stay composed when the pressure is highest, and that a calm leader raises everyone else's ceiling.</p></div>
+          <div class="sw-item"><span class="t">Structured under complexity</span><p>My OSCM instinct: break a tangled problem into parts that can each be checked true or false, then rebuild. Order is how I create momentum.</p></div>
+          <div class="sw-item"><span class="t">People-first curiosity</span><p>I'm genuinely interested in what makes people tick, a habit that makes me a better teammate than any single skill on its own.</p></div>
+        </div>
+        <div class="sw-col weak reveal">
+          <h3><span class="dot"></span>Weaknesses</h3>
+          <div class="sw-item"><span class="t">I over-polish</span><p>My bar for "finished" is high, and I can spend too long perfecting details. I'm learning to time-box, ship, and trust that good-and-on-time beats perfect-and-late.</p></div>
+          <div class="sw-item"><span class="t">I carry too much myself</span><p>From captaining, I default to taking responsibility rather than delegating. I'm actively working on trusting a team with the load, and getting better results because of it.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close">
+    <div class="wrap reveal">
+      <span class="funfact">Fun fact · I go jogging in the rain</span>
+      <h2>Order in the systems. <em>Wonder</em> in the weather.</h2>
+      <p class="sign">Thirumal</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p class="p">Create the beauty that moves the world.</p>
+      <p class="c">Creative CV · Prepared for L'Oréal Internships</p>
+    </div>
+  </footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(el=>io.observe(el));
+  } else {
+    els.forEach(el=>el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
